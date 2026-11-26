@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – HRMS Mobile</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#1a1a1a;max-width:780px;margin:0 auto;padding:24px 16px}
+  h1{color:#0B1F44;margin-bottom:0}
+  h2{color:#0B1F44;margin-top:2em;border-bottom:1px solid #e3e6ec;padding-bottom:4px}
+  table{border-collapse:collapse;width:100%;font-size:.95em}
+  th,td{border:1px solid #d5d9e0;padding:8px;text-align:left;vertical-align:top}
+  th{background:#f3f5f9}
+  .muted{color:#667}
+  @media (max-width:600px){table{font-size:.85em}}
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="muted"><strong>HRMS Mobile</strong> (Android package <code>com.atssynthetic.hrmsmobile</code>)<br>
+Last updated: 26 November 2026</p>
+
+<p>HRMS Mobile (“the app”) is provided by <strong>ATS Synthetic</strong> (“we”, “us”). The app is an employee client for the HRMS (Human Resource Management System) server run by your employer. This policy explains what information the app handles, why, and what choices you have.</p>
+
+<h2>1. Who controls your data</h2>
+<p>The app has no servers of its own. All HR data (attendance, check-ins, employee records) is stored on your employer’s HRMS server at <strong>https://hr-atssynthetic.com.pk</strong>. Your employer is the controller of that data. We do not use it for any purpose other than operating the app.</p>
+
+<h2>2. Information the app handles</h2>
+<table>
+<tr><th>Data</th><th>Purpose</th><th>When / where it goes</th></tr>
+<tr><td>Login ID (card number / email) and password</td><td>To sign you in to the HRMS</td><td>Sent to the HRMS server over HTTPS at sign-in. If you sign in, the login ID and password are also saved on your device (see section 3) so you can sign in again with one tap.</td></tr>
+<tr><td>Session cookie</td><td>To keep you signed in</td><td>Held by the Android network stack. Sessions end automatically 20 minutes after sign-in, and on sign-out.</td></tr>
+<tr><td>Precise location (GPS)</td><td>To verify you are at an allowed work location and record it with your check-in/check-out</td><td>Read only while the app is open and only when you check in or out. Sent to the HRMS server as part of the check-in record. No background location.</td></tr>
+<tr><td>Photo (front-camera selfie)</td><td>Attached to your check-in record as proof of presence</td><td>Taken only when you check in/out manually. The photo is resized on the device and uploaded to the HRMS server. It is not saved to your gallery. The app cannot pick photos from your gallery.</td></tr>
+<tr><td>HR records (attendance, check-ins, etc.)</td><td>To display them to you</td><td>Downloaded from the HRMS server when you view them.</td></tr>
+<tr><td>Network status</td><td>To tell you when you are offline</td><td>Checked on the device only; not collected.</td></tr>
+</table>
+
+<h2>3. Data stored on your device</h2>
+<ul>
+<li><strong>Saved login:</strong> your login ID, password, and sign-in time are stored using <em>Expo SecureStore</em>, which uses the Android Keystore (encrypted, private to the app). This lets the login screen offer a one-tap “Continue”. It is deleted if the server rejects the saved password, when you sign in with different details after a rejection, or when you uninstall the app.</li>
+<li>App backup is disabled (<code>allowBackup=false</code>), so this data is not copied to cloud backups.</li>
+</ul>
+
+<h2>4. Technologies and third-party services</h2>
+<p>The app is built with open-source libraries that run <strong>on your device</strong>. None of them sends your data to us or to any third party:</p>
+<ul>
+<li><strong>React Native / Expo</strong> – app framework and build tooling.</li>
+<li><strong>expo-location</strong> – reads GPS for check-in (foreground only).</li>
+<li><strong>expo-image-picker</strong> and <strong>expo-image-manipulator</strong> – camera capture and photo resizing for check-in.</li>
+<li><strong>expo-secure-store</strong> – encrypted on-device storage for the saved login.</li>
+<li><strong>expo-network</strong> – detects whether the device is online.</li>
+<li><strong>Axios</strong> – sends requests to the HRMS server over HTTPS.</li>
+<li><strong>React Navigation, Gesture Handler, Screens, SVG, React Hook Form, Zod</strong> – interface, navigation and form validation.</li>
+<li><strong>Frappe / ERPNext-based HRMS backend</strong> – the employer’s server that receives and stores the data described above.</li>
+</ul>
+<p>The app contains <strong>no advertising SDKs, no analytics, no crash-reporting services, and no social-login or payment SDKs</strong>. Google Play itself may collect standard diagnostic information under Google’s own privacy policy.</p>
+
+<h2>5. Permissions the app requests</h2>
+<ul>
+<li><strong>Location (approximate and precise):</strong> to verify your work location at check-in.</li>
+<li><strong>Camera:</strong> to take the check-in selfie.</li>
+<li><strong>Internet:</strong> to talk to the HRMS server.</li>
+</ul>
+<p>The app does not access your contacts, microphone, photo gallery, files, calendar, messages, or advertising ID.</p>
+
+<h2>6. Sharing</h2>
+<p>Your data is sent only to the HRMS server operated for your employer. We do not sell your data, share it with advertisers, or share it with other third parties. Your employer may access it according to its own HR policies, and may disclose it where required by law.</p>
+
+<h2>7. Security</h2>
+<ul>
+<li>All communication with the HRMS server uses HTTPS (encryption in transit). Cleartext HTTP is disabled in release builds.</li>
+<li>The saved login is kept in the Android Keystore-backed secure store.</li>
+<li>Sessions expire automatically after 20 minutes.</li>
+<li>No method of storage or transmission is completely secure, so we cannot guarantee absolute security.</li>
+</ul>
+
+<h2>8. Retention</h2>
+<p>Check-in records, location and photos are kept on your employer’s server under its HR record-keeping policy. On your device, data stays until you sign out of a rejected login, clear the app’s data, or uninstall it.</p>
+
+<h2>9. Your choices, access and deletion</h2>
+<ul>
+<li>You can deny location or camera permission in Android settings, but check-in will not work without them.</li>
+<li>You can remove the saved login by clearing the app’s storage or uninstalling the app.</li>
+<li>To access, correct or delete your HR data, including location and photos from check-ins, contact your HR department or us at <strong>ai.atssynthetic@gmail.com</strong>. We will forward requests to the employer or act on them within a reasonable time, subject to legal record-keeping duties.</li>
+<li>Account and data deletion requests: email <strong>ai.atssynthetic@gmail.com</strong> with the subject “Data deletion request”.</li>
+</ul>
+
+<h2>10. Children</h2>
+<p>The app is intended for employees aged 18 and over. It is not directed to children and we do not knowingly collect their data.</p>
+
+<h2>11. Changes to this policy</h2>
+<p>We may update this policy. The “Last updated” date above will change, and the latest version will always be at this address.</p>
+
+<h2>12. Contact</h2>
+<p>ATS Synthetic<br>
+Email: <strong>ai.atssynthetic@gmail.com</strong><br>
+Address: <strong>4-KM Kacha Road, Kahna Nau, Lahore, 54000, Pakistan</strong></p>
+
+</body>
+</html>
